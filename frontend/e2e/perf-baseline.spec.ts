@@ -14,7 +14,7 @@ const SMALL = { memoryRows: 12, knowledgeRows: 12, runRows: 12, threadRows: 12, 
 // so a larger count would draw more than the server ever sends).
 const LARGE = { memoryRows: 100, knowledgeRows: 1000, runRows: 1000, threadRows: 300, auditRows: 100, browseRows: 200, taskRows: 300 };
 
-const ROUTES = ["/memories", "/library", "/runs", "/conversations", "/tasks", "/admin/activity", "/spaces", "/repositories", "/recall", "/graph", "/admin/usage", "/settings"];
+const ROUTES = ["/memories", "/documents", "/runs", "/conversations", "/tasks", "/admin/activity", "/spaces", "/repositories", "/recall", "/graph", "/admin/usage", "/settings"];
 
 test.beforeAll(({ browser }, testInfo) => warmUp(browser, testInfo));
 
@@ -189,7 +189,7 @@ test("navigation large: sidebar route changes", async ({ browser }, testInfo) =>
   const cdp = await context.newCDPSession(page);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: RATE });
   await load(page, "/memories");
-  for (const name of ["Runs", "Library", "Tasks", "Memories"]) {
+  for (const name of ["Runs", "Documents", "Tasks", "Memories"]) {
     const link = page.getByRole("link", { name, exact: true }).first();
     if (!(await link.count())) {
       record({ size: "large", path: name, phase: "nav", cpu: RATE, error: "no sidebar link" });
